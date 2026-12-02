@@ -1,0 +1,206 @@
+
+<!DOCTYPE html>
+<html lang="{{ current_lang }}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ t.login }} | Warehouse</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <script>
+        (function () {
+            const savedTheme = localStorage.getItem("warehouse-theme") || "light";
+            document.documentElement.setAttribute("data-theme", savedTheme);
+        })();
+    </script>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+        .login-language {
+            position: absolute;
+            top: 25px;
+            right: 30px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            z-index: 100;
+        }
+
+        .login-language .language-button {
+            border: 1px solid var(--border);
+            background: var(--white);
+            color: var(--text);
+            padding: 9px 15px;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .login-language .language-button:hover {
+            background: var(--primary-soft);
+            color: var(--primary);
+        }
+
+        .login-language .theme-toggle {
+            position: static;
+            margin: 0;
+        }
+    </style>
+</head>
+
+<body class="login-page">
+
+    <!-- Язык и тема -->
+    <div class="login-language">
+
+        <button
+            type="button"
+            class="theme-toggle"
+            id="themeToggle"
+            title="Change theme"
+            aria-label="Change theme"
+        >
+            <span id="themeIcon">🌙</span>
+        </button>
+
+        <a
+            href="{{ url_for('change_language', lang='kz' if current_lang == 'ru' else 'ru') }}"
+            class="language-button"
+        >
+            {{ 'ҚАЗ' if current_lang == 'ru' else 'РУС' }}
+        </a>
+
+    </div>
+
+    <main class="login-wrapper">
+
+        <section class="login-brand">
+            <div class="brand-mark">W</div>
+
+            <div class="brand-title">Warehouse</div>
+
+            <p class="brand-description">
+                Smart Inventory Management System
+            </p>
+
+            <div class="brand-decoration decoration-one"></div>
+            <div class="brand-decoration decoration-two"></div>
+            <div class="brand-decoration decoration-three"></div>
+        </section>
+
+        <section class="login-form-panel">
+
+            <div class="login-heading">
+                <span class="eyebrow">WAREHOUSE SYSTEM</span>
+                <h1>{{ t.welcome }}</h1>
+                <p>{{ t.login }}</p>
+            </div>
+
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    {% for category, message in messages %}
+                        <div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">
+                            {{ message }}
+                            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                        </div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+
+            <!-- Форма авторизации -->
+            <form method="POST" action="{{ url_for('login') }}" class="login-form">
+
+                <input type="hidden" name="lang" value="{{ current_lang }}">
+
+                <label for="username">{{ t.username }}</label>
+
+                <div class="input-with-icon">
+                    <span class="input-symbol">♙</span>
+
+                    <input
+                        type="text"
+                        id="username"
+                        name="username"
+                        placeholder="{{ t.username }}"
+                        autocomplete="username"
+                        required
+                    >
+                </div>
+
+                <label for="password">{{ t.password }}</label>
+
+                <div class="input-with-icon">
+                    <span class="input-symbol">♙</span>
+
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        placeholder="{{ t.password }}"
+                        autocomplete="current-password"
+                        required
+                    >
+                </div>
+
+                <button type="submit" class="btn-primary-custom login-submit">
+                    {{ t.sign_in }}
+                    <span>→</span>
+                </button>
+
+            </form>
+
+            <div class="login-footer">
+                <span>© 2026 Warehouse Inventory Management</span>
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+
+            const themeToggle = document.getElementById("themeToggle");
+            const themeIcon = document.getElementById("themeIcon");
+
+            function applyTheme(theme) {
+                document.documentElement.setAttribute("data-theme", theme);
+
+                localStorage.setItem("warehouse-theme", theme);
+
+                if (themeIcon) {
+                    themeIcon.textContent =
+                        theme === "dark" ? "☀️" : "🌙";
+                }
+            }
+
+            const currentTheme =
+                document.documentElement.getAttribute("data-theme") || "light";
+
+            applyTheme(currentTheme);
+
+            if (themeToggle) {
+                themeToggle.addEventListener("click", function () {
+
+                    const current =
+                        document.documentElement.getAttribute("data-theme");
+
+                    applyTheme(
+                        current === "dark" ? "light" : "dark"
+                    );
+
+                });
+            }
+
+        });
+    </script>
+
+</body>
+</html>

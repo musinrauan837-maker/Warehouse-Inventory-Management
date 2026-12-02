@@ -1,0 +1,8 @@
+customtkinter
+pillow
+matplotlib
+bcrypt
+pytest
+openpyxl
+Flask
+
